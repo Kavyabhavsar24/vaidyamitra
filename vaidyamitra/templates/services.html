@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="services-section">
+    <h1 class="en-text">Our Healthcare Services</h1>
+    <h1 class="hi-text">हमारी स्वास्थ्य सेवाएं</h1>
+    
+    <div class="services-container">
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <h2 class="en-text">Doctor Consultations</h2>
+            <h2 class="hi-text">डॉक्टर परामर्श</h2>
+            <p class="en-text">
+                Connect with qualified doctors across various specialties for personalized medical advice.
+            </p>
+            <p class="hi-text">
+                व्यक्तिगत चिकित्सा सलाह के लिए विभिन्न विशेषताओं के योग्य डॉक्टरों से जुड़ें।
+            </p>
+            <a href="/doctors" class="service-btn en-text">Find Doctors</a>
+            <a href="/doctors" class="service-btn hi-text">डॉक्टर खोजें</a>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-spa"></i>
+            </div>
+            <h2 class="en-text">Traditional Remedies</h2>
+            <h2 class="hi-text">पारंपरिक उपचार</h2>
+            <p class="en-text">
+                Authentic Ayurvedic and home remedies for common ailments, verified by medical professionals.
+            </p>
+            <p class="hi-text">
+                आम बीमारियों के लिए चिकित्सा पेशेवरों द्वारा सत्यापित प्रामाणिक आयुर्वेदिक और घरेलू उपचार।
+            </p>
+            <button class="service-btn en-text chat-about-btn">Ask Chatbot</button>
+            <button class="service-btn hi-text chat-about-btn">चैटबॉट से पूछें</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h2 class="en-text">Health Checkups</h2>
+            <h2 class="hi-text">स्वास्थ्य जांच</h2>
+            <p class="en-text">
+                Comprehensive health packages for preventive care and early disease detection.
+            </p>
+            <p class="hi-text">
+                निवारक देखभाल और प्रारंभिक रोग पहचान के लिए व्यापक स्वास्थ्य पैकेज।
+            </p>
+            <a href="/contact" class="service-btn en-text">Book Now</a>
+            <a href="/contact" class="service-btn hi-text">बुक करें</a>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <h2 class="en-text">Health Education</h2>
+            <h2 class="hi-text">स्वास्थ्य शिक्षा</h2>
+            <p class="en-text">
+                Reliable information about diseases, symptoms, treatments and preventive measures.
+            </p>
+            <p class="hi-text">
+                रोगों, लक्षणों, उपचारों और निवारक उपायों के बारे में विश्वसनीय जानकारी।
+            </p>
+            <button class="service-btn en-text chat-about-btn">Learn More</button>
+            <button class="service-btn hi-text chat-about-btn">और जानें</button>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <h2 class="en-text">Scheme Assistance</h2>
+            <h2 class="hi-text">योजना सहायता</h2>
+            <p class="en-text">
+                Guidance on government health schemes and how to avail their benefits.
+            </p>
+            <p class="hi-text">
+                सरकारी स्वास्थ्य योजनाओं और उनके लाभों को प्राप्त करने के तरीके पर मार्गदर्शन।
+            </p>
+            <a href="/schemes" class="service-btn en-text">View Schemes</a>
+            <a href="/schemes" class="service-btn hi-text">योजनाएं देखें</a>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-ambulance"></i>
+            </div>
+            <h2 class="en-text">Emergency Help</h2>
+            <h2 class="hi-text">आपातकालीन सहायता</h2>
+            <p class="en-text">
+                Quick access to emergency services and nearby healthcare facilities.
+            </p>
+            <p class="hi-text">
+                आपातकालीन सेवाओं और निकटतम स्वास्थ्य सुविधाओं तक त्वरित पहुंच।
+            </p>
+            <a href="/contact" class="service-btn emergency-btn en-text">Emergency</a>
+            <a href="/contact" class="service-btn emergency-btn hi-text">आपातकाल</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

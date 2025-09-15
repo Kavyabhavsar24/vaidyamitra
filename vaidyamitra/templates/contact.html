@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="contact-container">
+        <div class="contact-info">
+            <h1 class="en-text">Contact Us</h1>
+            <h1 class="hi-text">हमसे संपर्क करें</h1>
+            
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3 class="en-text">Our Office</h3>
+                <h3 class="hi-text">हमारा कार्यालय</h3>
+                <p>123 Healthcare Lane, New Delhi, India - 110001</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-phone"></i>
+                <h3 class="en-text">Phone</h3>
+                <h3 class="hi-text">फोन</h3>
+                <p>+91 9876543210</p>
+                <p class="en-text">(9:00 AM - 6:00 PM, Mon-Sat)</p>
+                <p class="hi-text">(सुबह 9:00 - शाम 6:00, सोम-शनि)</p>
+            </div>
+            
+            <div class="info-card">
+                <i class="fas fa-envelope"></i>
+                <h3 class="en-text">Email</h3>
+                <h3 class="hi-text">ईमेल</h3>
+                <p>contact@vaidyamitra.com</p>
+                <p class="en-text">(Response within 24 hours)</p>
+                <p class="hi-text">(24 घंटे के भीतर जवाब)</p>
+            </div>
+            
+            <div class="social-links">
+                <h3 class="en-text">Follow Us</h3>
+                <h3 class="hi-text">हमें फॉलो करें</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h2 class="en-text">Send Us a Message</h2>
+            <h2 class="hi-text">हमें एक संदेश भेजें</h2>
+            
+            <form id="contactForm" action="/contact" method="POST">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" class="en-placeholder" required>
+                    <input type="text" id="name-hi" name="name" placeholder="आपका नाम" class="hi-placeholder" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email" class="en-placeholder" required>
+                    <input type="email" id="email-hi" name="email" placeholder="आपका ईमेल" class="hi-placeholder" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="tel" id="phone" name="phone" placeholder="Phone Number" class="en-placeholder" required>
+                    <input type="tel" id="phone-hi" name="phone" placeholder="फोन नंबर" class="hi-placeholder" required>
+                </div>
+                
+                <div class="form-group">
+                    <select id="subject" name="subject" required>
+                        <option value="" class="en-text">Select Subject</option>
+                        <option value="" class="hi-text">विषय चुनें</option>
+                        <option value="General Query" class="en-text">General Query</option>
+                        <option value="General Query" class="hi-text">सामान्य प्रश्न</option>
+                        <option value="Doctor Appointment" class="en-text">Doctor Appointment</option>
+                        <option value="Doctor Appointment" class="hi-text">डॉक्टर अपॉइंटमेंट</option>
+                        <option value="Feedback" class="en-text">Feedback</option>
+                        <option value="Feedback" class="hi-text">प्रतिक्रिया</option>
+                        <option value="Technical Issue" class="en-text">Technical Issue</option>
+                        <option value="Technical Issue" class="hi-text">तकनीकी समस्या</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="5" placeholder="Your Message" class="en-placeholder" required></textarea>
+                    <textarea id="message-hi" name="message" rows="5" placeholder="आपका संदेश" class="hi-placeholder" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn en-text">Send Message</button>
+                <button type="submit" class="submit-btn hi-text">संदेश भेजें</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.389530833845!2d77.2279063150825!3d28.62873998242274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5a8a1e0001%3A0x7b0a1b0b0b0b0b0b!2sHealthcare%20Lane!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</section>
+{% endblock %}

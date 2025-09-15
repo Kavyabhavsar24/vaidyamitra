@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle" class="chatbot-toggle" aria-label="Toggle Chatbot">
+    <i class="fas fa-comment-medical"></i>
+</button>
+
+<!-- Chatbot Container -->
+<div id="chatbot-container" class="chatbot-container">
+    <div class="chatbot-header">
+        <div class="flex items-center">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="ml-3">
+                <h3 class="font-medium text-white">Vaidyamitra Assistant</h3>
+                <p class="text-xs text-blue-100">Online</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="minimize-chat" class="text-white hover:text-blue-200 transition-colors">
+                <i class="fas fa-minus"></i>
+            </button>
+            <button id="close-chat" class="text-white hover:text-blue-200 transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div id="chat-messages" class="chatbot-messages">
+        <!-- Messages will be added here dynamically -->
+        <div class="message bot-message">
+            <div class="message-content">
+                <div class="message-text">
+                    <p class="en-text">Namaste! I'm Vaidyamitra, your AI health assistant. How can I help you today?</p>
+                    <p class="hi-text" style="display: none;">नमस्ते! मैं वैद्यमित्र हूं, आपकी एआई स्वास्थ्य सहायिका। मैं आपकी कैसे मदद कर सकती हूं?</p>
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="chatbot-input-container">
+        <div class="relative flex-1">
+            <input 
+                type="text" 
+                id="user-input" 
+                class="chatbot-input en-text" 
+                placeholder="Type your message..."
+                aria-label="Type your message"
+            >
+            <input 
+                type="text" 
+                id="user-input-hi" 
+                class="chatbot-input hi-text" 
+                style="display: none;"
+                placeholder="अपना संदेश टाइप करें..."
+                aria-label="अपना संदेश टाइप करें"
+            >
+            <button id="voice-btn" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+        <button id="send-btn" class="chatbot-send-btn">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+    
+    <div class="flex items-center justify-between px-4 py-2 bg-gray-50 border-t border-gray-100">
+        <div class="flex items-center">
+            <input type="checkbox" id="tts-toggle" class="rounded text-primary focus:ring-primary">
+            <label for="tts-toggle" class="ml-2 text-sm text-gray-600 en-text">Text-to-Speech</label>
+            <label for="tts-toggle" class="ml-2 text-sm text-gray-600 hi-text" style="display: none;">टेक्स्ट-टू-स्पीच</label>
+        </div>
+        <div class="text-xs text-gray-500">
+            <span class="en-text">AI Assistant</span>
+            <span class="hi-text" style="display: none;">एआई सहायक</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotContainer = document.getElementById('chatbot-container');
+    const minimizeChat = document.getElementById('minimize-chat');
+    const closeChat = document.getElementById('close-chat');
+    let isMinimized = false;
+    
+    // Toggle chat window
+    function toggleChat() {
+        if (isMinimized) {
+            chatbotContainer.classList.add('visible');
+            isMinimized = false;
+            // Focus input when opening
+            const input = document.body.getAttribute('data-lang') === 'hi' ? 
+                document.getElementById('user-input-hi') : 
+                document.getElementById('user-input');
+            setTimeout(() => input.focus(), 300);
+        } else {
+            chatbotContainer.classList.remove('visible');
+            isMinimized = true;
+        }
+    }
+    
+    // Event listeners
+    chatbotToggle.addEventListener('click', toggleChat);
+    
+    minimizeChat.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleChat();
+    });
+    
+    closeChat.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleChat();
+    });
+    
+    // Initialize chat as visible on desktop, hidden on mobile
+    if (window.innerWidth >= 768) {
+        chatbotContainer.classList.add('visible');
+    }
+    
+    // Handle language toggle
+    const langToggle = document.querySelectorAll('.btn-lang');
+    langToggle.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const lang = this.id === 'lang-en' ? 'en' : 'hi';
+            document.body.setAttribute('data-lang', lang);
+            
+            // Toggle language visibility
+            document.querySelectorAll('.en-text').forEach(el => {
+                el.style.display = lang === 'en' ? 'block' : 'none';
+            });
+            document.querySelectorAll('.hi-text').forEach(el => {
+                el.style.display = lang === 'hi' ? 'block' : 'none';
+            });
+            
+            // Update input placeholder
+            document.getElementById('user-input').style.display = lang === 'en' ? 'block' : 'none';
+            document.getElementById('user-input-hi').style.display = lang === 'hi' ? 'block' : 'none';
+            
+            // Update active state
+            document.querySelectorAll('.btn-lang').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Save preference
+            localStorage.setItem('preferredLanguage', lang);
+        });
+    });
+    
+    // Load preferred language
+    const preferredLanguage = localStorage.getItem('preferredLanguage') || 'en';
+    if (preferredLanguage === 'hi') {
+        document.getElementById('lang-hi').click();
+    }
+    
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+        
+        // Load theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+});
+</script>
+{% endblock %}

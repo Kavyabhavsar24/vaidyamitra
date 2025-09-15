@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doctors-page.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="doctors-section container py-5">
+    <div class="text-center mb-5">
+        <h1 class="en-text display-4 fw-bold mb-3">Our Healthcare Professionals</h1>
+        <h1 class="hi-text display-4 fw-bold mb-3" style="display: none;">हमारे स्वास्थ्य पेशेवर</h1>
+        <div class="divider bg-primary mx-auto" style="width: 80px; height: 4px;"></div>
+    </div>
+    
+    <div class="search-filter">
+        <div class="search-box">
+            <input type="text" id="doctor-search" placeholder="Search doctors..." class="en-placeholder">
+            <input type="text" id="doctor-search-hi" placeholder="डॉक्टर खोजें..." class="hi-placeholder">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+            <button id="nearby-btn" class="btn-primary" style="margin-left: 10px;">
+                <i class="fas fa-map-marker-alt"></i> <span class="en-text">Find Doctors Near Me</span>
+                <span class="hi-text" style="display:none;">पास के डॉक्टर खोजें</span>
+            </button>
+            <div id="location-status" style="display:inline-block; margin-left: 10px; color: #666;"></div>
+        </div>
+        <div class="filter-options">
+            <select id="specialty-filter">
+                <option value="" class="en-text">All Specialties</option>
+                <option value="" class="hi-text">सभी विशेषताएं</option>
+                <option value="Cardiology" class="en-text">Cardiology</option>
+                <option value="Cardiology" class="hi-text">हृदय रोग विज्ञान</option>
+                <option value="Dermatology" class="en-text">Dermatology</option>
+                <option value="Dermatology" class="hi-text">त्वचा विज्ञान</option>
+                <option value="Pediatrics" class="en-text">Pediatrics</option>
+                <option value="Pediatrics" class="hi-text">बाल रोग</option>
+                <option value="Ayurveda" class="en-text">Ayurveda</option>
+                <option value="Ayurveda" class="hi-text">आयुर्वेद</option>
+            </select>
+            <select id="location-filter">
+                <option value="" class="en-text">All Locations</option>
+                <option value="" class="hi-text">सभी स्थान</option>
+                <option value="Delhi" class="en-text">Delhi</option>
+                <option value="Delhi" class="hi-text">दिल्ली</option>
+                <option value="Mumbai" class="en-text">Mumbai</option>
+                <option value="Mumbai" class="hi-text">मुंबई</option>
+                <option value="Bangalore" class="en-text">Bangalore</option>
+                <option value="Bangalore" class="hi-text">बैंगलोर</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="row g-4">
+            {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="doctor-card" data-specialty="{{ doctor['specialty'] }}" data-location="{{ doctor['location'] }}">
+                    <div class="doctor-image">
+                        {% set default_img = url_for('static', filename='images/doctors/default_doctor.jpg') %}
+                        <img src="{{ url_for('static', filename='images/doctors/' + (doctor['image'] if doctor['image'] else 'default_doctor.jpg')) }}" 
+                             alt="{{ doctor['name'] }}" 
+                             onerror="this.onerror=null; this.src='{{ default_img }}';">
+                    </div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">{{ doctor['name'] }}</h3>
+                        <p class="doctor-specialty">{{ doctor['specialty'] }}</p>
+                        <div class="doctor-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ doctor['location'] }}</span>
+                        </div>
+                        <div class="doctor-actions mt-3">
+                            <a href="#" class="btn-view-profile">
+                                <i class="far fa-user"></i> View Profile
+                            </a>
+                            <button class="btn-book">
+                                <i class="far fa-calendar-alt"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+            <div class="doctor-info">
+                <h3>{{ doctor['name'] }}</h3>
+                <p class="specialty">{{ doctor['specialty'] }}</p>
+                <p class="location"><i class="fas fa-map-marker-alt"></i> {{ doctor['location'] }}</p>
+                <p class="contact"><i class="fas fa-phone"></i> {{ doctor['contact'] }}</p>
+                <div class="doctor-actions">
+                    <button class="book-btn en-text">Book Appointment</button>
+                    <button class="book-btn hi-text">अपॉइंटमेंट बुक करें</button>
+                    <button class="profile-btn en-text">View Profile</button>
+                    <button class="profile-btn hi-text">प्रोफाइल देखें</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const nearbyBtn = document.getElementById('nearby-btn');
+    const locationStatus = document.getElementById('location-status');
+    const doctorsContainer = document.querySelector('.doctors-container');
+    const originalDoctors = Array.from(doctorsContainer.children).map(doctor => doctor.outerHTML).join('');
+
+    // Toggle between English and Hindi
+    function toggleLanguage(lang) {
+        if (lang === 'hi') {
+            document.querySelectorAll('.en-text, .en-placeholder').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.hi-text, .hi-placeholder').forEach(el => el.style.display = 'block');
+        } else {
+            document.querySelectorAll('.en-text, .en-placeholder').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.hi-text, .hi-placeholder').forEach(el => el.style.display = 'none');
+        }
+    }
+
+    // Get current language from URL or default to English
+    const urlParams = new URLSearchParams(window.location.search);
+    const lang = urlParams.get('lang') || 'en';
+    toggleLanguage(lang);
+
+    // Handle nearby doctors button click
+    nearbyBtn.addEventListener('click', function() {
+        locationStatus.textContent = lang === 'en' ? 'Finding your location...' : 'आपका स्थान ढूंढा जा रहा है...';
+        
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const { latitude, longitude } = position.coords;
+                    locationStatus.textContent = lang === 'en' ? 'Finding nearby doctors...' : 'पास के डॉक्टर ढूंढे जा रहे हैं...';
+                    
+                    // Call API to get nearby doctors
+                    fetch(`/api/nearby-doctors?lat=${latitude}&lng=${longitude}&radius=20`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.status === 'success' && data.count > 0) {
+                                // Clear previous results
+                                doctorsContainer.innerHTML = '';
+                                
+                                // Add each doctor to the container
+                                data.data.forEach(doctor => {
+                                    const doctorCard = `
+                                        <div class="doctor-card">
+                                            <div class="doctor-image">
+                                                <img src="${doctor.image_path ? '/static/images/doctors/' + doctor.image_path : '/static/images/doctors/default.jpg'}" alt="${doctor.name}">
+                                            </div>
+                                            <div class="doctor-info">
+                                                <h3>${doctor.name}</h3>
+                                                <p class="specialty">${doctor.specialty}</p>
+                                                <p class="location"><i class="fas fa-map-marker-alt"></i> ${doctor.location} (${doctor.distance} km)</p>
+                                                <p class="contact"><i class="fas fa-phone"></i> ${doctor.contact || 'N/A'}</p>
+                                                <button class="btn btn-primary">
+                                                    <span class="en-text">Book Appointment</span>
+                                                    <span class="hi-text" style="display:none;">अपॉइंटमेंट बुक करें</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                    doctorsContainer.insertAdjacentHTML('beforeend', doctorCard);
+                                });
+                                
+                                locationStatus.textContent = lang === 'en' 
+                                    ? `Found ${data.count} nearby doctors` 
+                                    : `${data.count} पास के डॉक्टर मिले`;
+                            } else {
+                                doctorsContainer.innerHTML = `
+                                    <div class="no-doctors">
+                                        <i class="fas fa-map-marker-slash fa-3x"></i>
+                                        <p class="en-text">No doctors found nearby. Try increasing the search radius.</p>
+                                        <p class="hi-text" style="display:none;">कोई डॉक्टर नहीं मिला। खोज का दायरा बढ़ाने का प्रयास करें।</p>
+                                    </div>
+                                `;
+                                locationStatus.textContent = lang === 'en' 
+                                    ? 'No doctors found nearby' 
+                                    : 'कोई पास में डॉक्टर नहीं मिले';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            locationStatus.textContent = lang === 'en' 
+                                ? 'Error finding doctors' 
+                                : 'डॉक्टर ढूंढने में त्रुटि';
+                        });
+                },
+                (error) => {
+                    console.error('Error getting location:', error);
+                    locationStatus.textContent = lang === 'en'
+                        ? 'Unable to get your location. Please enable location services.'
+                        : 'आपका स्थान प्राप्त करने में असमर्थ। कृपया लोकेशन सेवाएँ सक्षम करें।';
+                }
+            );
+        } else {
+            locationStatus.textContent = lang === 'en'
+                ? 'Geolocation is not supported by your browser'
+                : 'आपका ब्राउज़र लोकेशन सपोर्ट नहीं करता';
+        }
+    });
+
+    // Handle search functionality
+    const searchInput = document.getElementById('doctor-search');
+    const searchInputHi = document.getElementById('doctor-search-hi');
+    const searchBtn = document.getElementById('search-btn');
+
+    function handleSearch() {
+        const searchTerm = (searchInput.value || searchInputHi.value).toLowerCase();
+        const specialtyFilter = document.getElementById('specialty-filter').value.toLowerCase();
+        const locationFilter = document.getElementById('location-filter').value.toLowerCase();
+        
+        const doctorCards = document.querySelectorAll('.doctor-card');
+        let hasResults = false;
+
+        doctorCards.forEach(card => {
+            const name = card.querySelector('h3').textContent.toLowerCase();
+            const specialty = card.querySelector('.specialty').textContent.toLowerCase();
+            const location = card.querySelector('.location').textContent.toLowerCase();
+            
+            const matchesSearch = name.includes(searchTerm) || 
+                                specialty.includes(searchTerm) ||
+                                location.includes(searchTerm);
+                                
+            const matchesSpecialty = !specialtyFilter || specialty.includes(specialtyFilter);
+            const matchesLocation = !locationFilter || location.includes(locationFilter);
+            
+            if (matchesSearch && matchesSpecialty && matchesLocation) {
+                card.style.display = 'flex';
+                hasResults = true;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Show no results message if no matches
+        const noResults = document.querySelector('.no-results');
+        if (!hasResults) {
+            if (!noResults) {
+                const noResultsDiv = document.createElement('div');
+                noResultsDiv.className = 'no-results';
+                noResultsDiv.innerHTML = `
+                    <p class="en-text">No doctors found matching your criteria.</p>
+                    <p class="hi-text" style="display:none;">आपकी खोज से मेल खाने वाला कोई डॉक्टर नहीं मिला।</p>
+                `;
+                doctorsContainer.appendChild(noResultsDiv);
+            }
+        } else if (noResults) {
+            noResults.remove();
+        }
+    }
+
+    // Event listeners for search
+    searchBtn.addEventListener('click', handleSearch);
+    searchInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') handleSearch();
+    });
+    searchInputHi.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') handleSearch();
+    });
+
+    // Initial search to handle any URL parameters
+    handleSearch();
+});
+</script>
+
+<style>
+.no-doctors {
+    text-align: center;
+    padding: 2rem;
+    grid-column: 1 / -1;
+}
+
+.no-doctors i {
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+.doctor-card .location i {
+    margin-right: 5px;
+    color: #4CAF50;
+}
+
+#location-status {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #666;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Vaidyamitra - Your trusted healthcare companion connecting you with the best medical services across India. Book appointments, consult doctors online, and access quality healthcare.">
+    <meta name="keywords" content="healthcare, doctor appointment, online consultation, medical services, India, Vaidyamitra">
+    <meta name="author" content="Vaidyamitra">
+    <meta name="theme-color" content="#2563eb">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vaidyamitra.com/">
+    <meta property="og:title" content="Vaidyamitra - Your Health Companion">
+    <meta property="og:description" content="Your trusted healthcare companion connecting you with the best medical services across India.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg') }}">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://vaidyamitra.com/">
+    <meta name="twitter:title" content="Vaidyamitra - Your Health Companion">
+    <meta name="twitter:description" content="Your trusted healthcare companion connecting you with the best medical services across India.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/og-image.jpg') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon-16x16.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    
+    <title>{% block title %}वैद्यमित्र (Vaidyamitra) - Your Healthcare Companion{% endblock %}</title>
+    
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.css" integrity="sha512-1cK78a1o+ht2JcaW6g8OXYwqpev9+6GqOkz9xmBN9iUZwIndkTuxikfO2bW1gq7uN6vJk0Xxjeb5J8p2K7xQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='src/css/main.css') }}">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com" as="font" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ url_for('static', filename='images/hero-doctor.png') }}" as="image">
+    <link rel="preload" href="{{ url_for('static', filename='fonts/poppins-v20-latin-regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('{{ url_for("static", filename="js/service-worker.js") }}')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo" data-aos="zoom-in" data-aos-duration="1000">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Vaidyamitra Logo">
+                <div class="loading-animation">
+                    <div class="pulse"></div>
+                </div>
+            </div>
+            <h3 class="loading-text en-text" data-aos="fade-up" data-aos-delay="300">Loading Vaidyamitra</h3>
+            <h3 class="loading-text hi-text" data-aos="fade-up" data-aos-delay="300" style="display: none;">वैद्यमित्र लोड हो रहा है</h3>
+            <div class="progress-bar" data-aos="fade-up" data-aos-delay="500">
+                <div class="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Header -->
+    <header class="modern-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <a href="/">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Vaidyamitra Logo" class="logo">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="/" class="nav-link en-text" lang="en">Home</a>
+                        <a href="/" class="nav-link hi-text" lang="hi">होम</a>
+                    </li>
+                    <li>
+                        <a href="/about" class="nav-link en-text" lang="en">About</a>
+                        <a href="/about" class="nav-link hi-text" lang="hi">हमारे बारे में</a>
+                    </li>
+                    <li>
+                        <a href="/services" class="nav-link en-text" lang="en">Services</a>
+                        <a href="/services" class="nav-link hi-text" lang="hi">सेवाएं</a>
+                    </li>
+                    <li>
+                        <a href="/doctors" class="nav-link en-text" lang="en">Doctors</a>
+                        <a href="/doctors" class="nav-link hi-text" lang="hi">डॉक्टर</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="language-toggle" role="radiogroup" aria-label="Select language" data-lang="en">
+                    <button 
+                        id="lang-en" 
+                        class="btn btn-lang active" 
+                        role="radio"
+                        aria-checked="true"
+                        aria-labelledby="lang-en-label"
+                        title="English"
+                        data-lang="en"
+                        tabindex="0">
+                        <span id="lang-en-label" class="sr-only">English</span>
+                        <span aria-hidden="true">EN</span>
+                    </button>
+                    <span class="language-separator" aria-hidden="true"></span>
+                    <button 
+                        id="lang-hi" 
+                        class="btn btn-lang" 
+                        role="radio"
+                        aria-checked="false"
+                        aria-labelledby="lang-hi-label"
+                        title="हिंदी"
+                        data-lang="hi"
+                        tabindex="-1">
+                        <span id="lang-hi-label" class="sr-only">हिंदी</span>
+                        <span aria-hidden="true">हिं</span>
+                    </button>
+                </div>
+                <button id="theme-toggle" class="btn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline en-text" lang="en">Logout</a>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline hi-text" lang="hi">लॉग आउट</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline en-text" lang="en">Login</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline hi-text" lang="hi">लॉग इन</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <div class="hero-badge">
+                    <span class="en-text" lang="en">Your Trusted Healthcare Partner</span>
+                    <span class="hi-text" lang="hi">आपका विश्वसनीय स्वास्थ्य साथी</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="en-text" lang="en">Quality Healthcare</span>
+                    <span class="hi-text" lang="hi">गुणवत्तापूर्ण स्वास्थ्य सेवा</span>
+                    <span class="highlight">
+                        <span class="en-text" lang="en">Made Accessible</span>
+                        <span class="hi-text" lang="hi">सबके लिए सुलभ</span>
+                    </span>
+                </h1>
+                <p class="hero-text">
+                    <span class="en-text" lang="en">Connecting you with the best healthcare providers and services across India. Book appointments, consult doctors online, and access healthcare schemes - all in one place.</span>
+                    <span class="hi-text" lang="hi">भारत भर के सर्वश्रेष्ठ स्वास्थ्य सेवा प्रदाताओं और सेवाओं से जुड़ें। अपॉइंटमेंट बुक करें, डॉक्टरों से ऑनलाइन परामर्श लें, और स्वास्थ्य योजनाओं तक पहुंचें - सभी एक ही स्थान पर।</span>
+                </p>
+                <div class="hero-cta">
+                    <a href="/doctors" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i>
+                        <span class="en-text" lang="en">Find a Doctor</span>
+                        <span class="hi-text" lang="hi">डॉक्टर ढूंढें</span>
+                    </a>
+                    <a href="#services" class="btn btn-outline btn-lg">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="en-text" lang="en">Our Services</span>
+                        <span class="hi-text" lang="hi">हमारी सेवाएं</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label en-text" lang="en">Expert Doctors</span>
+                        <span class="stat-label hi-text" lang="hi">विशेषज्ञ डॉक्टर</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label en-text" lang="en">Hospitals</span>
+                        <span class="stat-label hi-text" lang="hi">अस्पताल</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label en-text" lang="en">Support</span>
+                        <span class="stat-label hi-text" lang="hi">सहायता</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+                <img src="{{ url_for('static', filename='images/hero-doctor.png') }}" alt="Doctor" class="img-fluid">
+                <div class="hero-card experience">
+                    <span class="number">15+</span>
+                    <span class="label en-text" lang="en">Years Experience</span>
+                    <span class="label hi-text" lang="hi">वर्षों का अनुभव</span>
+                </div>
+                <div class="hero-card appointment">
+                    <i class="fas fa-calendar-check"></i>
+                    <div>
+                        <span class="en-text" lang="en">Book Appointment</span>
+                        <span class="hi-text" lang="hi">अपॉइंटमेंट बुक करें</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shape">
+            <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Chatbot Button -->
+    <button id="chatbot-btn" class="lotus-btn">
+        <i class="fas fa-comment-medical"></i>
+        <span class="en-text" lang="en">Chatbot</span>
+        <span class="hi-text" lang="hi">चैटबॉट</span>
+    </button>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="modal">
+        <div class="modal-content jali-design">
+            <div class="modal-header">
+                <h3 class="en-text stylish-heading" lang="en"><i class="fas fa-notes-medical"></i> <span>Vaidya Mitra <span style="font-weight:700;">Chatbot</span></span></h3>
+                <h3 class="hi-text stylish-heading" lang="hi"><i class="fas fa-notes-medical"></i> <span>वैद्य मित्र <span style="font-weight:700;">चैटबॉट</span></span></h3>
+                
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="chat-messages"></div>
+                <div class="chat-input">
+                    <div class="input-wrapper">
+                        <input type="text" 
+                               id="user-input" 
+                               class="en-placeholder" 
+                               lang="en"
+                               data-en-placeholder="Type your health query..."
+                               data-hi-placeholder="अपना स्वास्थ्य प्रश्न लिखें..."
+                               placeholder="Type your health query...">
+                        <input type="text" 
+                               id="user-input-hi" 
+                               class="hi-placeholder" 
+                               lang="hi"
+                               data-en-placeholder="Type your health query..."
+                               data-hi-placeholder="अपना स्वास्थ्य प्रश्न लिखें..."
+                               placeholder="अपना स्वास्थ्य प्रश्न लिखें...">
+                        <button id="voice-btn" title="Voice Input"><i class="fas fa-microphone"></button>
+                        <button id="send-btn" title="Send Message"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <div class="tts-toggle">
+                    <span class="en-text" lang="en">Voice Response:</span>
+                    <span class="hi-text" lang="hi">आवाज़ जवाब:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="tts-toggle" role="switch" aria-checked="false">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label en-text">Expert Doctors</span>
+                    <span class="stat-label hi-text">विशेषज्ञ डॉक्टर</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label en-text">Hospitals</span>
+                    <span class="stat-label hi-text">अस्पताल</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1L+</span>
+                    <span class="stat-label en-text">Patients Served</span>
+                    <span class="stat-label hi-text">रोगियों को सेवा</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+            <img src="{{ url_for('static', filename='images/hero-doctor.png') }}" alt="Doctor" class="img-fluid">
+            <div class="hero-card experience">
+                <span class="number">15+</span>
+                <span class="label en-text">Years Experience</span>
+                <span class="label hi-text">वर्षों का अनुभव</span>
+            </div>
+            <div class="hero-card appointment">
+                <i class="fas fa-calendar-check"></i>
+                <div>
+                    <span class="en-text">Book Appointment</span>
+                    <span class="hi-text">अपॉइंटमेंट बुक करें</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-shape">
+        <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+    </div>
+</section>
+
+<footer class="modern-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Vaidyamitra Logo">
+                    <h3>Vaidyamitra</h3>
+                </div>
+                <p class="en-text" lang="en">Your trusted partner in health and wellness, blending traditional wisdom with modern science.</p>
+                <p class="hi-text" lang="hi" dir="rtl">आपका विश्वसनीय स्वास्थ्य साथी, पारंपरिक ज्ञान को आधुनिक विज्ञान के साथ मिलाकर।</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="en-text" lang="en">Quick Links</h4>
+                <h4 class="hi-text" lang="hi" dir="rtl">त्वरित लिंक</h4>
+                <ul class="footer-links">
+                    <li><a href="/about" class="en-text" lang="en">About Us</a><a href="/about" class="hi-text" lang="hi" dir="rtl">हमारे बारे में</a></li>
+                    <li><a href="/services" class="en-text" lang="en">Services</a><a href="/services" class="hi-text" lang="hi" dir="rtl">सेवाएं</a></li>
+                    <li><a href="/doctors" class="en-text" lang="en">Find a Doctor</a><a href="/doctors" class="hi-text" lang="hi" dir="rtl">डॉक्टर ढूंढें</a></li>
+                    <li><a href="/contact" class="en-text" lang="en">Contact</a><a href="/contact" class="hi-text" lang="hi" dir="rtl">संपर्क करें</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="en-text" lang="en">Follow Us</h4>
+                <h4 class="hi-text" lang="hi" dir="rtl">हमें फॉलो करें</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="en-text" lang="en">&copy; 2024 Vaidyamitra. All rights reserved.</p>
+            <p class="hi-text" lang="hi" dir="rtl">© 2024 वैद्यमित्र। सर्वाधिकार सुरक्षित।</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.js" integrity="sha512-bM9qmUoE+2Op9L+ijMfJ+Uo+3+4t8yMEz0a+4szd5Wf0gF2jH8q+3veL+6I4AnmFau5V5kb8FzBfS1pYacZA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<!-- Vite-managed JS -->
+<script type="module" src="{{ vite_asset('js/main.js') }}"></script>
+    
+<!-- Initialize AOS (Animate On Scroll) -->
+<script>
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true,
+        mirror: false
+    });
+
+    // Theme toggle functionality
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('vaidyamitra-theme', theme);
+        
+        // Update button icon
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.innerHTML = theme === 'dark' 
+                ? '<i class="fas fa-sun"></i>' 
+                : '<i class="fas fa-moon"></i>';
+        }
+    }
+    
+    // Toggle mobile menu
+    function toggleMobileMenu() {
+        const nav = document.querySelector('.main-nav .nav-links');
+        const toggle = document.getElementById('mobileMenuToggle');
+        if (nav && toggle) {
+            nav.classList.toggle('active');
+            toggle.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+        }
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        const nav = document.querySelector('.main-nav');
+        const toggle = document.getElementById('mobileMenuToggle');
+        if (nav && toggle && !nav.contains(e.target) && !toggle.contains(e.target)) {
+            const navLinks = document.querySelector('.main-nav .nav-links');
+            if (navLinks && navLinks.classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        }
+    });
+    
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            backToTop.style.display = window.pageYOffset > 300 ? 'block' : 'none';
+        });
+        
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // Simple header behavior - only show at top of page
+    const header = document.querySelector('.modern-header');
+    const headerHeight = header ? header.offsetHeight : 0;
+    
+    // Set initial padding for main content
+    const mainContent = document.querySelector('main');
+    if (mainContent) {
+        mainContent.style.paddingTop = headerHeight + 'px';
+    }
+
+    function updateHeaderVisibility() {
+        const currentScroll = window.pageYOffset;
+        // Only show header when at the very top of the page
+        document.body.classList.toggle('at-top', currentScroll === 0);
+    }
+
+    // Handle scroll events with debounce
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateHeaderVisibility, 50);
+    });
+
+    // Initial check
+    updateHeaderVisibility();
+    
+    // Handle window resize to adjust padding
+    window.addEventListener('resize', function() {
+        if (header && mainContent) {
+            mainContent.style.paddingTop = header.offsetHeight + 'px';
+        }
+    });
+    
+    
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize theme
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const storedTheme = localStorage.getItem('vaidyamitra-theme') || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', storedTheme);
+        
+        // Update theme toggle button
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.innerHTML = storedTheme === 'dark' ? '🌞' : '🌙';
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('vaidyamitra-theme', newTheme);
+                themeToggle.innerHTML = newTheme === 'dark' ? '🌞' : '🌙';
+            });
+        }
+        
+        // Initialize language
+        const savedLang = localStorage.getItem('vaidyamitra-lang');
+        const browserLang = navigator.language.startsWith('hi') ? 'hi' : 'en';
+        const lang = savedLang || browserLang;
+        setLanguage(lang);
+        
+        // Initialize AOS after a short delay to ensure all elements are loaded
+        setTimeout(() => {
+            if (typeof AOS !== 'undefined') {
+                AOS.refresh();
+            }
+        }, 100);
+        
+        // Initialize tooltips if Bootstrap is available
+        if (typeof bootstrap !== 'undefined') {
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+            
+            // Initialize popovers
+            const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            popoverTriggerList.map(function (popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl);
+            });
+        }
+    });
+    
+    // Font Loading Detection
+    document.documentElement.classList.add('fonts-loading');
+    
+    // Check if fonts are loaded
+    if ('fonts' in document) {
+        Promise.all([
+            document.fonts.load('1em Poppins'),
+            document.fonts.load('1em Inter'),
+            document.fonts.load('1em "Noto Sans Devanagari"')
+        ]).then(() => {
+            document.documentElement.classList.remove('fonts-loading');
+            document.documentElement.classList.add('fonts-loaded');
+        }).catch((error) => {
+            console.warn('Font loading failed:', error);
+            document.documentElement.classList.remove('fonts-loading');
+            document.documentElement.classList.add('fonts-loaded');
+        });
+    } else {
+        // Fallback for browsers that don't support Font Loading API
+        setTimeout(() => {
+            document.documentElement.classList.remove('fonts-loading');
+            document.documentElement.classList.add('fonts-loaded');
+        }, 1000);
+    }
+    
+    // Add class when fonts are likely loaded
+    window.addEventListener('load', function() {
+        if (!document.documentElement.classList.contains('fonts-loaded')) {
+            document.documentElement.classList.remove('fonts-loading');
+            document.documentElement.classList.add('fonts-loaded');
+        }
+        
+        // Hide loading screen when everything is loaded
+        const loadingScreen = document.getElementById('loadingScreen');
+        if (loadingScreen) {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }
+    });
+
+    // Initialize AOS (Animate On Scroll)
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+    }
+</script>
+
+<!-- Main JavaScript -->
+<script src="{{ url_for('static', filename='src/js/main.js') }}"></script>
+
+<!-- AOS (Animate On Scroll) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVTyx9LRtnj0XyWcQHZ8gF3tFjE5Z2Q3gV1J2gXx1fWQ3lK1Z5O5O5w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<!-- Custom Scripts -->
+<script>
+    // Initialize theme from localStorage or system preference
+    function initTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (prefersDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    }
+    
+    // Language toggle functionality
+    function setLanguage(lang) {
+        // Store the selected language in localStorage
+        localStorage.setItem('vaidyamitra-lang', lang);
+        
+        // Update document language and direction
+        document.documentElement.lang = lang;
+        const isRTL = lang === 'hi';
+        document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+        
+        // Update the active state of language buttons with smooth transition
+        const buttons = document.querySelectorAll('.language-toggle [role="radio"]');
+        buttons.forEach(btn => {
+            const isActive = btn.dataset.lang === lang;
+            const wasActive = btn.getAttribute('aria-checked') === 'true';
+            
+            // Skip if no change in state
+            if (isActive === wasActive) return;
+            
+            // Update visual state with smooth transition
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+            btn.setAttribute('tabindex', isActive ? '0' : '-1');
+            
+            // Focus management for better keyboard navigation
+            if (isActive) {
+                setTimeout(() => {
+                    btn.focus({ preventScroll: true });
+                    // Announce the language change to screen readers
+                    const langName = lang === 'hi' ? 'हिंदी' : 'English';
+                    const announcement = document.createElement('div');
+                    announcement.setAttribute('aria-live', 'polite');
+                    announcement.setAttribute('aria-atomic', 'true');
+                    announcement.className = 'sr-only';
+                    announcement.textContent = `Language changed to ${langName}`;
+                    document.body.appendChild(announcement);
+                    setTimeout(() => announcement.remove(), 1000);
+                }, 10);
+            }
+        });
+        
+        // Update placeholders based on language
+        document.querySelectorAll('[data-en-placeholder], [data-hi-placeholder]').forEach(el => {
+            if (el.dataset[`${lang}-placeholder`]) {
+                el.placeholder = el.dataset[`${lang}-placeholder`];
+            }
+        });
+        
+        // Toggle language-specific content with smooth transition
+        const elementsToToggle = [
+            ...document.querySelectorAll('[lang="en"][lang]'),
+            ...document.querySelectorAll('[lang="hi"][lang]'),
+            ...document.querySelectorAll('.en-text, .hi-text, .en-placeholder, .hi-placeholder')
+        ].filter((el, index, self) => 
+            index === self.findIndex(e => e === el)
+        );
+        
+        elementsToToggle.forEach(el => {
+            const isLangMatch = el.getAttribute('lang') === lang || 
+                              (el.classList.contains(`${lang}-text`) || 
+                               el.classList.contains(`${lang}-placeholder`));
+            
+            // Skip if no change in visibility
+            const isVisible = window.getComputedStyle(el).display !== 'none';
+            if (isLangMatch === isVisible) return;
+            
+            // Add transition class
+            el.style.transition = 'opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            
+            // Fade out current language
+            if (!isLangMatch) {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.display = 'none';
+                }, 300);
+            } else {
+                // Fade in new language
+                el.style.display = 'block';
+                el.style.opacity = '0';
+                // Force reflow to ensure transition works
+                void el.offsetHeight;
+                el.style.opacity = '1';
+            }
+        });
+        
+        // Update the language toggle state
+        const languageToggle = document.querySelector('.language-toggle');
+        if (languageToggle) {
+            languageToggle.setAttribute('data-lang', lang);
+            languageToggle.setAttribute('aria-label', `Language: ${lang === 'hi' ? 'हिंदी' : 'English'}`);
+        }
+        
+        // Update any iframes with the current language
+        document.querySelectorAll('iframe').forEach(iframe => {
+            try {
+                if (iframe.contentDocument) {
+                    iframe.contentDocument.documentElement.lang = lang;
+                    if (isRTL) {
+                        iframe.contentDocument.documentElement.dir = 'rtl';
+                    } else {
+                        iframe.contentDocument.documentElement.dir = 'ltr';
+                    }
+                }
+            } catch (e) {
+                // Cross-origin iframe, can't access
+            }
+        });
+        
+        // Dispatch custom event for any components that need to react to language changes
+        const direction = isRTL ? 'rtl' : 'ltr';
+        window.dispatchEvent(new CustomEvent('languageChange', { 
+            detail: { 
+                lang: lang,
+                direction: direction
+            } 
+        }));
+        
+        // Update any forms with language preference
+        document.querySelectorAll('form[data-persist-lang]').forEach(form => {
+            let input = form.querySelector('input[name="language"]');
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'language';
+                form.appendChild(input);
+            }
+            input.value = lang;
+        });
+    }
+    
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize theme
+        initTheme();
+        
+        // Initialize language from localStorage or browser preference
+        const savedLang = localStorage.getItem('vaidyamitra-lang');
+        const browserLang = navigator.language.startsWith('hi') ? 'hi' : 'en';
+        const lang = savedLang || browserLang;
+        
+        // Set initial language
+        setLanguage(lang);
+        
+        // Set up language toggle container with event delegation
+        const languageToggle = document.querySelector('.language-toggle');
+        if (languageToggle) {
+            // Set initial data-lang attribute
+            languageToggle.setAttribute('data-lang', lang);
+            
+            // Add click handler for language toggle buttons
+            languageToggle.addEventListener('click', function(e) {
+                const button = e.target.closest('[role="radio"]');
+                if (button) {
+                    e.preventDefault();
+                    setLanguage(button.dataset.lang);
+                }
+            });
+            
+            // Add keyboard navigation for language toggle
+            languageToggle.addEventListener('keydown', function(e) {
+                const buttons = Array.from(this.querySelectorAll('[role="radio"]'));
+                const currentIndex = buttons.indexOf(document.activeElement);
+                
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const nextIndex = (currentIndex + 1) % buttons.length;
+                    buttons[nextIndex].focus();
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prevIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+                    buttons[prevIndex].focus();
+                } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    const button = document.activeElement.closest('[role="radio"]');
+                    if (button) {
+                        setLanguage(button.dataset.lang);
+                    }
+                }
+            });
+            
+            // Set initial active state for buttons
+            document.querySelectorAll('.language-toggle [role="radio"]').forEach(btn => {
+                const isActive = btn.dataset.lang === lang;
+                btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+                btn.setAttribute('tabindex', isActive ? '0' : '-1');
+                if (isActive) {
+                    btn.focus();
+                }
+            });
+        }
+
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+    });
+    
+</script>
+</body>
+</html>

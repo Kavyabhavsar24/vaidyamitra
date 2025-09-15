@@ -1,0 +1,16 @@
+{
+  "vaidyamitra/static/src/css/design_system.css": {
+    "file": "assets/design_system-DPLqY-O_.css",
+    "src": "vaidyamitra/static/src/css/design_system.css",
+    "isEntry": true,
+    "names": [
+      "design_system.css"
+    ]
+  },
+  "vaidyamitra/static/src/js/main.js": {
+    "file": "assets/main-DtqzqO9q.js",
+    "name": "main",
+    "src": "vaidyamitra/static/src/js/main.js",
+    "isEntry": true
+  }
+}

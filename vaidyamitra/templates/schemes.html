@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="schemes-section">
+    <h1 class="en-text">Government Health Schemes</h1>
+    <h1 class="hi-text">सरकारी स्वास्थ्य योजनाएं</h1>
+    
+    <div class="schemes-container">
+        {% for scheme in schemes %}
+        <div class="scheme-card">
+            <div class="scheme-header">
+                <h2>{{ scheme['name'] }}</h2>
+            </div>
+            <div class="scheme-body">
+                <p>{{ scheme['description'] }}</p>
+                <div class="scheme-actions">
+                    <a href="{{ scheme['link'] }}" target="_blank" class="details-btn en-text">View Details</a>
+                    <a href="{{ scheme['link'] }}" target="_blank" class="details-btn hi-text">विवरण देखें</a>
+                    <button class="eligibility-btn en-text">Check Eligibility</button>
+                    <button class="eligibility-btn hi-text">पात्रता जांचें</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="scheme-info">
+        <h2 class="en-text">How to Apply for Schemes</h2>
+        <h2 class="hi-text">योजनाओं के लिए आवेदन कैसे करें</h2>
+        
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3 class="en-text">Check Eligibility</h3>
+                <h3 class="hi-text">पात्रता जांचें</h3>
+                <p class="en-text">Review the scheme requirements and documents needed</p>
+                <p class="hi-text">योजना आवश्यकताओं और आवश्यक दस्तावेजों की समीक्षा करें</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3 class="en-text">Gather Documents</h3>
+                <h3 class="hi-text">दस्तावेज एकत्र करें</h3>
+                <p class="en-text">Prepare all required documents like Aadhaar, income proof etc.</p>
+                <p class="hi-text">आधार, आय प्रमाण आदि जैसे सभी आवश्यक दस्तावेज तैयार करें</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3 class="en-text">Apply Online/Offline</h3>
+                <h3 class="hi-text">ऑनलाइन/ऑफलाइन आवेदन करें</h3>
+                <p class="en-text">Apply through the official portal or nearest center</p>
+                <p class="hi-text">आधिकारिक पोर्टल या निकटतम केंद्र के माध्यम से आवेदन करें</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

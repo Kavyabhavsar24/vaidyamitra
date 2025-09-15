@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="en-text fade-in">Your Trusted Healthcare Companion</h1>
+                <h1 class="hi-text fade-in">आपका विश्वसनीय स्वास्थ्य साथी</h1>
+                <p class="en-text fade-in">Combining traditional Indian healing wisdom with modern medical science.</p>
+                <p class="hi-text fade-in">आधुनिक चिकित्सा विज्ञान के साथ पारंपरिक भारतीय उपचार ज्ञान का मेल।</p>
+                <a href="/services" class="btn btn-primary en-text fade-in">Explore Services</a>
+                <a href="/services" class="btn btn-primary hi-text fade-in">सेवाएं देखें</a>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="{{ url_for('static', filename='images/hero-doctor.png') }}" alt="Doctor providing consultation to a patient">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3 class="en-text">Doctor Consultations</h3>
+                    <h3 class="hi-text">डॉक्टर परामर्श</h3>
+                    <p class="en-text">Connect with certified healthcare professionals.</p>
+                    <p class="hi-text">प्रमाणित स्वास्थ्य पेशेवरों से जुड़ें।</p>
+                </div>
+                <div class="feature-card card">
+                    <i class="fas fa-book-medical"></i>
+                    <h3 class="en-text">Health Knowledge</h3>
+                    <h3 class="hi-text">स्वास्थ्य ज्ञान</h3>
+                    <p class="en-text">Reliable medical information at your fingertips.</p>
+                    <p class="hi-text">आपकी उंगलियों पर विश्वसनीय चिकित्सा जानकारी।</p>
+                </div>
+                <div class="feature-card card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3 class="en-text">Govt. Schemes</h3>
+                    <h3 class="hi-text">सरकारी योजनाएं</h3>
+                    <p class="en-text">Information about healthcare schemes and benefits.</p>
+                    <p class="hi-text">स्वास्थ्य योजनाओं और लाभों के बारे में जानकारी।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Profiles Section -->
+    <section class="doctors-section">
+        <div class="container">
+            <h2 class="text-center en-text">Meet Our Specialists</h2>
+            <h2 class="text-center hi-text">हमारे विशेषज्ञों से मिलें</h2>
+            <div class="doctors-grid">
+                <!-- Sample Doctor Card 1 -->
+                <div class="doctor-card card">
+                    <img src="{{ url_for('static', filename='images/doctor1.jpg') }}" alt="Dr. Priya Sharma, Cardiologist" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Sharma</h3>
+                        <p class="specialty">Cardiologist</p>
+                        <a href="#" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+                <!-- Sample Doctor Card 2 -->
+                <div class="doctor-card card">
+                    <img src="{{ url_for('static', filename='images/doctor2.jpg') }}" alt="Dr. Rahul Verma, Neurologist" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Dr. Rahul Verma</h3>
+                        <p class="specialty">Neurologist</p>
+                        <a href="#" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+                <!-- Sample Doctor Card 3 -->
+                <div class="doctor-card card">
+                    <img src="{{ url_for('static', filename='images/doctor3.jpg') }}" alt="Dr. Anjali Singh, Pediatrician" class="doctor-photo">
+                    <div class="doctor-info">
+                        <h3>Dr. Anjali Singh</h3>
+                        <p class="specialty">Pediatrician</p>
+                        <a href="#" class="btn btn-outline">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonial-section">
+        <div class="container">
+            <h2 class="text-center en-text">Patient Success Stories</h2>
+            <h2 class="text-center hi-text">रोगी की सफलता की कहानियाँ</h2>
+            <div class="testimonial-grid">
+                <!-- Sample Testimonial 1 -->
+                <div class="testimonial-card card">
+                    <p class="quote">"Vaidyamitra helped me find the right doctor for my mother's condition quickly."</p>
+                    <div class="author">- Rajesh Kumar</div>
+                </div>
+                <!-- Sample Testimonial 2 -->
+                <div class="testimonial-card card">
+                    <p class="quote">"The chatbot provided excellent home remedies for my common cold."</p>
+                    <div class="author">- Priya Sharma</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="text-center en-text">Health & Wellness Hub</h2>
+            <h2 class="text-center hi-text">स्वास्थ्य और कल्याण हब</h2>
+            <div class="blog-grid">
+                <!-- Sample Blog Post 1 -->
+                <div class="blog-card card">
+                    <img src="{{ url_for('static', filename='images/blog1.jpg') }}" alt="A plate of healthy, balanced food">
+                    <div class="blog-info">
+                        <h3>The Importance of a Balanced Diet</h3>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+                <!-- Sample Blog Post 2 -->
+                <div class="blog-card card">
+                    <img src="{{ url_for('static', filename='images/blog2.jpg') }}" alt="A person meditating peacefully outdoors">
+                    <div class="blog-info">
+                        <h3>Managing Stress for a Healthier Life</h3>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="text-center en-text">Get In Touch</h2>
+            <h2 class="text-center hi-text">संपर्क करें</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" class="form-control" placeholder="Your Name" aria-label="Your Name">
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" rows="5" placeholder="Your Message" aria-label="Your Message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,16 @@
+{
+  "name": "vaidyamitra",
+  "version": "1.0.0",
+  "description": "Vaidyamitra is a modern healthcare platform that connects patients with doctors, provides health information, and offers various medical services. This platform is designed to be accessible, user-friendly, and available in multiple languages.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^7.1.5"
+  }
+}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-image">
+            <img src="{{ url_for('static', filename='images/login-image.jpg') }}" alt="Login">
+        </div>
+        
+        <div class="auth-form">
+            <h1 class="en-text">Login to Your Account</h1>
+            <h1 class="hi-text">अपने खाते में लॉगिन करें</h1>
+            
+            {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <form id="loginForm" action="/login" method="POST">
+                <div class="form-group">
+                    <label for="email" class="en-text">Email Address</label>
+                    <label for="email" class="hi-text">ईमेल पता</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="en-text">Password</label>
+                    <label for="password" class="hi-text">पासवर्ड</label>
+                    <input type="password" id="password" name="password" required>
+                    <a href="/forgot-password" class="forgot-password en-text">Forgot Password?</a>
+                    <a href="/forgot-password" class="forgot-password hi-text">पासवर्ड भूल गए?</a>
+                </div>
+                
+                <button type="submit" class="auth-btn en-text">Login</button>
+                <button type="submit" class="auth-btn hi-text">लॉगिन</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p class="en-text">Don't have an account? <a href="/signup">Sign Up</a></p>
+                <p class="hi-text">खाता नहीं है? <a href="/signup">रजिस्टर करें</a></p>
+            </div>
+            
+            <div class="social-login">
+                <p class="en-text">Or login with</p>
+                <p class="hi-text">या साथ लॉगिन करें</p>
+                <div class="social-buttons">
+                    <button class="google-btn">
+                        <i class="fab fa-google"></i>
+                        <span class="en-text">Google</span>
+                        <span class="hi-text">गूगल</span>
+                    </button>
+                    <button class="facebook-btn">
+                        <i class="fab fa-facebook-f"></i>
+                        <span class="en-text">Facebook</span>
+                        <span class="hi-text">फेसबुक</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="about-section">
+    <div class="about-content">
+        <h1 class="en-text">About Vaidyamitra</h1>
+        <h1 class="hi-text">वैद्यमित्र के बारे में</h1>
+        
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/about-image.jpg') }}" alt="About Vaidyamitra">
+        </div>
+        
+        <div class="about-text">
+            <p class="en-text">
+                Vaidyamitra is a revolutionary healthcare platform that bridges the gap between traditional Indian 
+                healing practices and modern medical science. Founded in 2023, our mission is to make quality 
+                healthcare information accessible to everyone in India.
+            </p>
+            <p class="hi-text">
+                वैद्यमित्र एक क्रांतिकारी स्वास्थ्य सेवा प्लेटफॉर्म है जो पारंपरिक भारतीय उपचार प्रथाओं और आधुनिक चिकित्सा विज्ञान 
+                के बीच की खाई को पाटता है। 2023 में स्थापित, हमारा मिशन भारत में सभी के लिए गुणवत्तापूर्ण स्वास्थ्य सेवा 
+                जानकारी को सुलभ बनाना है।
+            </p>
+            
+            <h2 class="en-text">Our Vision</h2>
+            <h2 class="hi-text">हमारी दृष्टि</h2>
+            <p class="en-text">
+                To create a healthcare ecosystem that respects India's medical heritage while embracing technological 
+                advancements for better patient outcomes.
+            </p>
+            <p class="hi-text">
+                एक स्वास्थ्य सेवा पारिस्थितिकी तंत्र बनाना जो बेहतर रोगी परिणामों के लिए तकनीकी प्रगति को अपनाते हुए 
+                भारत की चिकित्सा विरासत का सम्मान करता है।
+            </p>
+            
+            <h2 class="en-text">Our Team</h2>
+            <h2 class="hi-text">हमारी टीम</h2>
+            <div class="team-members">
+                <div class="team-card">
+                    <img src="{{ url_for('static', filename='images/doctor1.jpg') }}" alt="Dr. Sharma">
+                    <h3>Dr. Amit Sharma</h3>
+                    <p class="en-text">Medical Director</p>
+                    <p class="hi-text">चिकित्सा निदेशक</p>
+                </div>
+                <div class="team-card">
+                    <img src="{{ url_for('static', filename='images/doctor2.jpg') }}" alt="Dr. Patel">
+                    <h3>Dr. Neha Patel</h3>
+                    <p class="en-text">Ayurveda Specialist</p>
+                    <p class="hi-text">आयुर्वेद विशेषज्ञ</p>
+                </div>
+                <div class="team-card">
+                    <img src="{{ url_for('static', filename='images/tech1.jpg') }}" alt="Mr. Kumar">
+                    <h3>Rahul Kumar</h3>
+                    <p class="en-text">Technology Lead</p>
+                    <p class="hi-text">प्रौद्योगिकी प्रमुख</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
